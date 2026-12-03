@@ -81,17 +81,42 @@
       return;
     }
     data.projects.forEach(project => {
-      const card = el("article", "project-card");
-      card.append(el("span", "project-kicker", localize(project.type || {fa:"پروژه",en:"Project"})));
-      card.append(el("h3", "", localize(project.name)));
-      card.append(el("p", "", localize(project.description)));
-      if (project.url) {
-        const link = el("a", "project-link", language === "fa" ? "مشاهده پروژه ↗" : "View project ↗");
-        link.href = project.url; link.target = "_blank"; link.rel = "noreferrer";
+    const card = el("article", "project-card");
+
+    card.append(el("span", "project-kicker", project.type || "Project"));
+
+    card.append(el("h3", "", project.name || project.title));
+
+    card.append(el("p", "", project.description));
+
+    if (project.technologies?.length) {
+        card.append(
+            el("p", "project-tech",
+                "Technologies: " + project.technologies.join(" · ")
+            )
+        );
+    }
+
+    if (project.result) {
+        card.append(
+            el("p", "project-result",
+                "Result: " + project.result
+            )
+        );
+    }
+
+    const projectUrl = project.url || project.github;
+
+    if (projectUrl) {
+        const link = el("a", "project-link", "View project ↗");
+        link.href = projectUrl;
+        link.target = "_blank";
+        link.rel = "noreferrer";
         card.append(link);
-      }
-      root.append(card);
-    });
+    }
+
+    root.append(card);
+});
   }
 
   function renderSimpleLists() {
