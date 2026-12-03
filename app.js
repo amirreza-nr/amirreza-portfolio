@@ -1,50 +1,157 @@
-const defaultContent = {
-  nameEn: "Amirreza Nourmohammadi", nameFa: "امیررضا نورمحمدی",
-  titleEn: "Computer Engineering Student", titleFa: "دانشجوی کارشناسی مهندسی کامپیوتر",
-  summaryEn: "A Computer Engineering student at Shahid Rajaee Teacher Training University, interested in software development and continuous learning. I have a relatively good familiarity with Python and basic familiarity with Git, and I'm interested in deep learning, problem solving, and effective teamwork.",
-  summaryFa: "دانشجوی مهندسی کامپیوتر در دانشگاه تربیت دبیر شهید رجایی و علاقه‌مند به توسعه نرم‌افزار و یادگیری مستمر. دارای آشنایی نسبتاً خوب با Python و آشنایی مقدماتی با Git؛ علاقه‌مند به دیپ‌لرنینگ، حل مسئله و همکاری مؤثر در تیم‌های فنی.",
-  email: "nourmohammadiamirreza2006@gmail.com", phone: "09908273277", cityEn: "Tehran, Iran · Based in Zanjan", cityFa: "محل تحصیل: تهران · محل سکونت: زنجان", github: "https://github.com/amirreza-nr",
-  skills: [
-    ["Python","پایتون","Intermediate","متوسط"],["C++","C++","Beginner","مقدماتی"],["Git","گیت","Beginner","مقدماتی"],
-    ["Microsoft Word","مایکروسافت ورد","Intermediate","متوسط"],["Microsoft Excel","مایکروسافت اکسل","Intermediate","متوسط"],["Microsoft PowerPoint","مایکروسافت پاورپوینت","Intermediate","متوسط"],["Visual Studio Code","ویژوال استودیو کد","Basic familiarity","آشنایی مقدماتی"],["Qt IDE","محیط Qt","Basic familiarity","آشنایی مقدماتی"]
-  ],
-  education: [
-    ["B.Sc. in Computer Engineering","کارشناسی مهندسی کامپیوتر","Shahid Rajaee Teacher Training University · 2023–Present","دانشگاه تربیت دبیر شهید رجایی · ۱۴۰۲ تا کنون"],
-    ["CS50: Introduction to Programming with Python","CS50: مقدمه‌ای بر برنامه‌نویسی با پایتون","Harvard University · 2025 · 1.5-month course","دانشگاه هاروارد · ۱۴۰۴ · مدت دوره: یک ماه و نیم"],
-    ["Comprehensive Python Course — Jadi","آموزش جامع پایتون — جادی","Maktabkhooneh · 2026 · Currently learning through exercises and practical projects","مکتب‌خونه · ۱۴۰۵ · در حال یادگیری و پیشبرد تمرین‌ها و پروژه‌های عملی"]
-  ],
-  languages: [["English","انگلیسی","Advanced","پیشرفته"],["Turkish","ترکی","Native-level","در حد زبان مادری"]],
-  interests: [["Deep Learning & Machine Learning","دیپ‌لرنینگ و یادگیری ماشین"],["Problem Solving","حل مسئله"],["Teamwork","کار تیمی"],["Continuous Learning","یادگیری مستمر"]]
-};
-const translations = {
- en:{navAbout:"About",navSkills:"Skills",navEducation:"Education",navContact:"Contact",available:"Computer Engineering Student",hello:"Hello, I'm",contactMe:"Get in touch",openToLearn:"Always learning",aboutLabel:"A LITTLE ABOUT ME",aboutHeading:"Curious by nature.\nDriven to build.",statOne:"Continuous learning",statTwo:"Problem solving",statThree:"Team collaboration",skillsLabel:"WHAT I WORK WITH",skillsHeading:"Skills & tools",skillsNote:"A growing toolkit, built one project at a time.",journeyLabel:"THE JOURNEY SO FAR",journeyHeading:"Education & learning",beyondLabel:"BEYOND THE CODE",beyondHeading:"What motivates me",contactLabel:"LET'S CONNECT",contactHeading:"Have an opportunity\nor an idea?",contactText:"I'm always happy to connect, learn, and talk about interesting projects.",phone:"Phone",footer:"Designed with curiosity and care.",loginHelp:"Sign in with the administrator account to edit your portfolio.",password:"Password",signIn:"Sign in",editorTitle:"Edit your portfolio",editorHelp:"Update the fields below and save. Use one item per line for lists.",signOut:"Sign out",saveChanges:"Save changes"},
- fa:{navAbout:"درباره من",navSkills:"مهارت‌ها",navEducation:"تحصیلات",navContact:"ارتباط",available:"دانشجوی مهندسی کامپیوتر",hello:"سلام، من",contactMe:"ارتباط با من",openToLearn:"همیشه در حال یادگیری",aboutLabel:"کمی درباره من",aboutHeading:"کنجکاو در یادگیری.\nمشتاق ساختن.",statOne:"یادگیری مستمر",statTwo:"حل مسئله",statThree:"همکاری تیمی",skillsLabel:"ابزارهای کاری من",skillsHeading:"مهارت‌ها و ابزارها",skillsNote:"مجموعه‌ای از مهارت‌ها که با هر پروژه گسترده‌تر می‌شود.",journeyLabel:"مسیر من تا امروز",journeyHeading:"تحصیلات و یادگیری",beyondLabel:"فراتر از کدنویسی",beyondHeading:"انگیزه‌های من",contactLabel:"در ارتباط باشیم",contactHeading:"فرصتی یا ایده‌ای\nدر ذهن دارید؟",contactText:"خوشحال می‌شوم ارتباط بگیریم، یاد بگیرم و درباره پروژه‌های جالب گفت‌وگو کنیم.",phone:"تلفن",footer:"با کنجکاوی و دقت طراحی شده است.",loginHelp:"برای ویرایش وب‌سایت، با حساب مدیر وارد شوید.",password:"رمز عبور",signIn:"ورود",editorTitle:"ویرایش وب‌سایت",editorHelp:"اطلاعات را تغییر دهید و ذخیره کنید. برای فهرست‌ها هر مورد را در یک خط بنویسید.",signOut:"خروج",saveChanges:"ذخیره تغییرات"}
-};
-let lang = localStorage.getItem('portfolio-lang') || 'en';
-let content = structuredClone(defaultContent);
-let supabase = null, session = null;
-const cfg = window.PORTFOLIO_CONFIG || {};
-const configured = cfg.supabaseUrl && cfg.supabaseAnonKey && !cfg.supabaseUrl.startsWith('YOUR_') && !cfg.supabaseAnonKey.startsWith('YOUR_');
-if (configured && window.supabase) supabase = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
-const $ = (s)=>document.querySelector(s);
-const esc = (s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function setLanguage(next){lang=next;localStorage.setItem('portfolio-lang',lang);document.documentElement.lang=lang;document.body.dir=lang==='fa'?'rtl':'ltr';$('#langToggle').textContent=lang==='fa'?'EN':'فا';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(translations[lang][k])el.textContent=translations[lang][k]});render();}
-function render(){const fa=lang==='fa';const get=(a,b)=>fa?b:a;
- $('#heroName').innerHTML=esc(get(content.nameEn,content.nameFa))+ '<span class="accent">.</span>';$('#heroTitle').textContent=get(content.titleEn,content.titleFa);$('#heroSummary').textContent=get(content.summaryEn,content.summaryFa);$('#heroCity').textContent=get(content.cityEn,content.cityFa);$('#aboutText').textContent=get(content.summaryEn,content.summaryFa);
- $('#githubButton').href=content.github;$('#contactGithub').href=content.github;$('#emailLink').href='mailto:'+content.email;$('#emailText').textContent=content.email;$('#phoneLink').href='tel:'+content.phone.replace(/\s/g,'');$('#phoneText').textContent=content.phone;$('#year').textContent=new Date().getFullYear();
- $('#skillsGrid').innerHTML=content.skills.map(s=>`<article class="skill-card"><div class="skill-top"><span class="skill-name">${esc(get(s[0],s[1]))}</span><span class="skill-level">${esc(get(s[2],s[3]))}</span></div><div class="skill-caption">${fa?'مهارت فنی':'Technical skill'}</div></article>`).join('');
- $('#timeline').innerHTML=content.education.map((e,i)=>`<article class="timeline-item"><span class="timeline-date">${String(i+1).padStart(2,'0')} / ${fa?'مسیر یادگیری':'LEARNING PATH'}</span><h3>${esc(get(e[0],e[1]))}</h3><p>${esc(get(e[2],e[3]))}</p></article>`).join('');
- $('#interests').innerHTML=content.interests.map(i=>`<span class="interest-chip">${esc(get(i[0],i[1]))}</span>`).join('');
-}
-function parseLines(value,n){return value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const a=x.split('|').map(y=>y.trim());return Array.from({length:n},(_,i)=>a[i]||'')})}
-function fillEditor(){const f=$('#editorForm');const set=(n,v)=>f.elements[n].value=v;['nameEn','nameFa','titleEn','titleFa','summaryEn','summaryFa','email','phone','cityEn','cityFa','github'].forEach(k=>set(k,content[k]||''));set('skills',content.skills.map(x=>x.join(' | ')).join('\n'));set('education',content.education.map(x=>x.join(' | ')).join('\n'));set('languages',content.languages.map(x=>x.join(' | ')).join('\n'));set('interests',content.interests.map(x=>x.join(' | ')).join('\n'))}
-async function loadContent(){if(!supabase)return;const {data,error}=await supabase.from('portfolio_content').select('content').eq('id',1).maybeSingle();if(!error&&data?.content)content={...defaultContent,...data.content}}
-function showModal(id){$('#'+id).hidden=false}function hideModal(id){$('#'+id).hidden=true}
-$('#langToggle').addEventListener('click',()=>setLanguage(lang==='en'?'fa':'en'));
-$('#adminOpen').addEventListener('click',async()=>{if(!supabase){showModal('loginModal');$('#loginMessage').textContent='Setup required: add your Supabase URL and anon key to config.js first.';return}const {data}=await supabase.auth.getSession();session=data.session;if(session){fillEditor();showModal('editorModal')}else showModal('loginModal')});
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hideModal(b.dataset.close)));
-$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#loginMessage').textContent='';const email=$('#loginEmail').value.trim(),password=$('#loginPassword').value; if(cfg.adminEmail&&email.toLowerCase()!==cfg.adminEmail.toLowerCase()){$('#loginMessage').textContent='This email is not the configured admin account.';return}const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error){$('#loginMessage').textContent=error.message;return}session=data.session;await loadContent();fillEditor();hideModal('loginModal');showModal('editorModal')});
-$('#editorForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;const next={};['nameEn','nameFa','titleEn','titleFa','summaryEn','summaryFa','email','phone','cityEn','cityFa','github'].forEach(k=>next[k]=f.elements[k].value.trim());next.skills=parseLines(f.elements.skills.value,4);next.education=parseLines(f.elements.education.value,4);next.languages=parseLines(f.elements.languages.value,4);next.interests=parseLines(f.elements.interests.value,2);$('#saveMessage').textContent='Saving…';const {error}=await supabase.from('portfolio_content').upsert({id:1,content:next},{onConflict:'id'});if(error){$('#saveMessage').textContent=error.message;return}content=next;render();$('#saveMessage').textContent=lang==='fa'?'تغییرات ذخیره شد.':'Changes saved.';toast(lang==='fa'?'وب‌سایت به‌روزرسانی شد':'Portfolio updated')});
-$('#logoutButton').addEventListener('click',async()=>{await supabase.auth.signOut();session=null;hideModal('editorModal');toast(lang==='fa'?'از حساب خارج شدید':'Signed out')});
-(async()=>{await loadContent();setLanguage(lang);})();
+(() => {
+  const data = window.PORTFOLIO_DATA;
+  if (!data) {
+    console.error("PORTFOLIO_DATA is missing. Check that data.js loads before app.js.");
+    return;
+  }
+
+  const translations = {
+    fa: {
+      brand: "امیررضا نورمحمدی", navAbout: "درباره من", navSkills: "مهارت‌ها", navEducation: "تحصیلات", navProjects: "پروژه‌ها", navContact: "ارتباط",
+      heroEyebrow: "دانشجوی مهندسی کامپیوتر", heroHello: "سلام، من", contactMe: "ارتباط با من", viewGithub: "مشاهده گیت‌هاب",
+      factLocation: "ایران", factLocationLabel: "محل فعالیت", factField: "مهندسی کامپیوتر", factFieldLabel: "حوزه تحصیل", factFocus: "Python · C++", factFocusLabel: "زبان‌های برنامه‌نویسی",
+      aboutEyebrow: "آشنایی بیشتر", aboutTitle: "درباره من", skillsEyebrow: "توانایی‌ها", skillsTitle: "مهارت‌ها",
+      educationEyebrow: "مسیر یادگیری", educationTitle: "تحصیلات و دوره‌ها", projectsEyebrow: "چیزهایی که ساخته‌ام", projectsTitle: "پروژه‌ها",
+      languagesEyebrow: "ارتباط جهانی", languagesTitle: "زبان‌ها", interestsEyebrow: "موضوعات مورد علاقه", interestsTitle: "علایق",
+      contactEyebrow: "در تماس باشیم", contactTitle: "ارتباط با من", contactIntro: "برای همکاری، گفت‌وگو یا فرصت‌های یادگیری می‌توانی از راه‌های زیر با من در ارتباط باشی.",
+      footerText: "ساخته‌شده با علاقه به یادگیری و فناوری", projectsEmpty: "به‌زودی پروژه‌هایم را اینجا قرار می‌دهم.", emailLabel: "ایمیل", phoneLabel: "تلفن", githubLabel: "گیت‌هاب"
+    },
+    en: {
+      brand: "Amirreza Nourmohammadi", navAbout: "About", navSkills: "Skills", navEducation: "Education", navProjects: "Projects", navContact: "Contact",
+      heroEyebrow: "Computer Engineering Student", heroHello: "Hello, I'm", contactMe: "Get in touch", viewGithub: "View GitHub",
+      factLocation: "Iran", factLocationLabel: "Based in", factField: "Computer Engineering", factFieldLabel: "Field of study", factFocus: "Python · C++", factFocusLabel: "Programming languages",
+      aboutEyebrow: "A little introduction", aboutTitle: "About Me", skillsEyebrow: "What I can do", skillsTitle: "Skills",
+      educationEyebrow: "Learning journey", educationTitle: "Education & Courses", projectsEyebrow: "Things I've built", projectsTitle: "Projects",
+      languagesEyebrow: "Communication", languagesTitle: "Languages", interestsEyebrow: "What I enjoy", interestsTitle: "Interests",
+      contactEyebrow: "Let's connect", contactTitle: "Contact", contactIntro: "Feel free to reach out for collaboration, a conversation, or learning opportunities.",
+      footerText: "Built with curiosity and a passion for technology", projectsEmpty: "My projects will be added here soon.", emailLabel: "Email", phoneLabel: "Phone", githubLabel: "GitHub"
+    }
+  };
+
+  let language = "fa";
+  const localize = value => typeof value === "string" ? value : (value?.[language] || value?.en || value?.fa || "");
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  function renderSkills() {
+    const root = document.getElementById("skillsList");
+    root.replaceChildren();
+    data.skills.forEach(skill => {
+      const card = el("article", "skill-card");
+      const top = el("div", "skill-top");
+      const title = el("strong", "", skill.name);
+      const level = el("span", "skill-level", localize(skill.level));
+      top.append(title, level);
+      const category = el("p", "skill-category", localize(skill.category));
+      const track = el("div", "skill-track");
+      const bar = el("span", "skill-bar");
+      bar.style.width = `${Math.max(0, Math.min(100, Number(skill.percent) || 0))}%`;
+      track.append(bar);
+      card.append(top, category, track);
+      root.append(card);
+    });
+  }
+
+  function renderEducation() {
+    const root = document.getElementById("educationList");
+    root.replaceChildren();
+    data.education.forEach(item => {
+      const card = el("article", "timeline-item");
+      card.append(el("span", "timeline-dot"));
+      const body = el("div", "timeline-content");
+      body.append(el("span", "timeline-type", localize(item.type)));
+      body.append(el("h3", "", localize(item.title)));
+      body.append(el("p", "timeline-place", localize(item.place)));
+      body.append(el("p", "timeline-description", localize(item.description)));
+      body.append(el("span", "timeline-date", localize(item.date)));
+      card.append(body);
+      root.append(card);
+    });
+  }
+
+  function renderProjects() {
+    const root = document.getElementById("projectsList");
+    root.replaceChildren();
+    if (!data.projects || !data.projects.length) {
+      root.append(el("div", "empty-projects", translations[language].projectsEmpty));
+      return;
+    }
+    data.projects.forEach(project => {
+      const card = el("article", "project-card");
+      card.append(el("span", "project-kicker", localize(project.type || {fa:"پروژه",en:"Project"})));
+      card.append(el("h3", "", localize(project.name)));
+      card.append(el("p", "", localize(project.description)));
+      if (project.url) {
+        const link = el("a", "project-link", language === "fa" ? "مشاهده پروژه ↗" : "View project ↗");
+        link.href = project.url; link.target = "_blank"; link.rel = "noreferrer";
+        card.append(link);
+      }
+      root.append(card);
+    });
+  }
+
+  function renderSimpleLists() {
+    const languages = document.getElementById("languagesList");
+    languages.replaceChildren();
+    data.languages.forEach(item => {
+      const row = el("div", "language-row");
+      row.append(el("strong", "", localize(item.name)), el("span", "", localize(item.level)));
+      languages.append(row);
+    });
+    const interests = document.getElementById("interestsList");
+    interests.replaceChildren();
+    data.interests.forEach(item => interests.append(el("span", "interest-pill", localize(item))));
+  }
+
+  function renderContact() {
+    const root = document.getElementById("contactList");
+    root.replaceChildren();
+    const entries = [
+      { icon: "✉", label: translations[language].emailLabel, value: data.email, href: `mailto:${data.email}` },
+      { icon: "⌕", label: translations[language].phoneLabel, value: data.phone, href: `tel:${data.phone}` },
+      { icon: "⌘", label: translations[language].githubLabel, value: "github.com/amirreza-nr", href: data.github }
+    ];
+    entries.forEach(item => {
+      const a = el("a", "contact-card");
+      a.href = item.href;
+      if (item.href.startsWith("http")) { a.target = "_blank"; a.rel = "noreferrer"; }
+      a.append(el("span", "contact-icon", item.icon));
+      const text = el("span", "contact-text");
+      text.append(el("small", "", item.label), el("strong", "", item.value));
+      a.append(text, el("span", "contact-arrow", "↗"));
+      root.append(a);
+    });
+  }
+
+  function renderLanguage() {
+    document.documentElement.lang = language;
+    document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
+    document.body.classList.toggle("english", language === "en");
+    document.querySelectorAll("[data-i18n]").forEach(node => {
+      const key = node.dataset.i18n;
+      if (translations[language][key]) node.textContent = translations[language][key];
+    });
+    document.querySelectorAll("[data-field]").forEach(node => {
+      const key = node.dataset.field;
+      if (key === "name" || key === "headline" || key === "summary" || key === "about") node.textContent = localize(data[key]);
+    });
+    document.querySelectorAll("[data-field-href]").forEach(node => {
+      const key = node.dataset.fieldHref;
+      if (data[key]) node.href = data[key];
+    });
+    document.getElementById("languageToggle").textContent = language === "fa" ? "EN" : "فا";
+    document.title = language === "fa" ? `${localize(data.name)} | وب‌سایت شخصی` : `${localize(data.name)} | Personal Website`;
+    renderSkills(); renderEducation(); renderProjects(); renderSimpleLists(); renderContact();
+  }
+
+  document.getElementById("languageToggle").addEventListener("click", () => {
+    language = language === "fa" ? "en" : "fa";
+    renderLanguage();
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+  renderLanguage();
+})();

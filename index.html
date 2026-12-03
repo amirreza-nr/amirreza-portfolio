@@ -1,61 +1,104 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fc">
-  <meta name="description" content="Amirreza Nourmohammadi — Computer Engineering student and aspiring software developer.">
-  <title>Amirreza Nourmohammadi | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="وب‌سایت شخصی امیررضا نورمحمدی، دانشجوی مهندسی کامپیوتر">
+  <title>امیررضا نورمحمدی | وب‌سایت شخصی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar wrap">
-    <a class="brand" href="#home" aria-label="Home"><span class="brand-mark">AN</span><span>Amirreza<span class="brand-dot">.</span></span></a>
-    <nav class="nav-links"><a href="#about" data-i18n="navAbout">About</a><a href="#skills" data-i18n="navSkills">Skills</a><a href="#experience" data-i18n="navEducation">Education</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
-    <div class="top-actions"><button class="lang-toggle" id="langToggle" type="button">فا</button><button class="icon-button" id="adminOpen" type="button" aria-label="Admin login" title="Admin"><span>↗</span></button></div>
-  </header>
-
-  <main class="wrap" id="home">
-    <section class="hero section-space">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span><span data-i18n="available">Computer Engineering Student</span></div>
-        <p class="hero-kicker" data-i18n="hello">Hello, I'm</p>
-        <h1 id="heroName">Amirreza Nourmohammadi<span class="accent">.</span></h1>
-        <h2 id="heroTitle">Computer Engineering Student</h2>
-        <p class="hero-summary" id="heroSummary"></p>
-        <div class="hero-buttons"><a class="button primary" href="#contact" data-i18n="contactMe">Get in touch <span>↗</span></a><a class="button secondary" id="githubButton" href="https://github.com/amirreza-nr" target="_blank" rel="noreferrer">GitHub <span>↗</span></a></div>
-        <div class="quick-facts"><span><i>⌖</i><b id="heroCity">Tehran, Iran</b></span><span><i>⌘</i><b data-i18n="openToLearn">Always learning</b></span></div>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Home"><span class="brand-mark">AN</span><span data-i18n="brand">امیررضا نورمحمدی</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about" data-i18n="navAbout">درباره من</a>
+        <a href="#skills" data-i18n="navSkills">مهارت‌ها</a>
+        <a href="#education" data-i18n="navEducation">تحصیلات</a>
+        <a href="#projects" data-i18n="navProjects">پروژه‌ها</a>
+        <a href="#contact" data-i18n="navContact">ارتباط</a>
+      </nav>
+      <div class="top-actions">
+        <button class="language-button" id="languageToggle" type="button" aria-label="Switch language">EN</button>
+        <a class="icon-link" id="editLink" href="https://github.com/amirreza-nr/amirreza-portfolio/edit/main/data.js" target="_blank" rel="noreferrer" title="Edit website data" aria-label="Edit website data">✎</a>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="profile-card"><div class="profile-top"><span></span><span></span><span></span></div><div class="code-line short"></div><div class="code-line"></div><div class="code-line medium"></div><div class="code-gap"></div><div class="code-line long"></div><div class="code-line medium"></div><div class="code-line short"></div><div class="code-chip">&lt; build / learn / repeat &gt;</div></div><div class="floating-tag tag-python">Python</div><div class="floating-tag tag-cpp">C++</div><div class="floating-tag tag-ai">AI / ML</div><div class="sparkle sparkle-one">✳</div><div class="sparkle sparkle-two">✦</div></div>
-    </section>
+    </header>
 
-    <section class="section section-space" id="about"><div class="section-heading"><p class="section-label" data-i18n="aboutLabel">A LITTLE ABOUT ME</p><h2 data-i18n="aboutHeading">Curious by nature.<br><span>Driven to build.</span></h2></div><div class="about-grid"><p class="about-text" id="aboutText"></p><div class="mini-stats"><div class="stat-card"><strong>01</strong><span data-i18n="statOne">Continuous learning</span></div><div class="stat-card"><strong>02</strong><span data-i18n="statTwo">Problem solving</span></div><div class="stat-card"><strong>03</strong><span data-i18n="statThree">Team collaboration</span></div></div></div></section>
+    <main>
+      <section class="hero section" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span><span data-i18n="heroEyebrow">دانشجوی مهندسی کامپیوتر</span></p>
+          <h1><span data-i18n="heroHello">سلام، من</span><br><span class="gradient-name" data-field="name">امیررضا نورمحمدی</span></h1>
+          <p class="hero-subtitle" data-field="headline">دانشجوی مهندسی کامپیوتر علاقه‌مند به توسعه نرم‌افزار و یادگیری ماشین</p>
+          <p class="hero-description" data-field="summary"></p>
+          <div class="hero-buttons">
+            <a class="button button-primary" href="#contact" data-i18n="contactMe">ارتباط با من</a>
+            <a class="button button-secondary" data-field-href="github" href="https://github.com/amirreza-nr" target="_blank" rel="noreferrer"><span data-i18n="viewGithub">مشاهده گیت‌هاب</span> ↗</a>
+          </div>
+          <div class="quick-facts">
+            <div><strong data-i18n="factLocation">ایران</strong><span data-i18n="factLocationLabel">محل فعالیت</span></div>
+            <div><strong data-i18n="factField">مهندسی کامپیوتر</strong><span data-i18n="factFieldLabel">حوزه تحصیل</span></div>
+            <div><strong data-i18n="factFocus">Python · C++</strong><span data-i18n="factFocusLabel">زبان‌های برنامه‌نویسی</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb orb-one"></div><div class="orb orb-two"></div>
+          <div class="profile-card">
+            <div class="profile-top"><span></span><span></span><span></span></div>
+            <div class="code-line short"></div><div class="code-line long"></div><div class="code-line medium"></div>
+            <div class="code-gap"></div>
+            <div class="code-line medium accent"></div><div class="code-line short"></div><div class="code-line long accent-soft"></div>
+            <div class="code-footer"><span>developer.py</span><span>●</span></div>
+          </div>
+          <div class="floating-chip chip-python">Python</div><div class="floating-chip chip-cpp">C++</div><div class="floating-chip chip-ml">ML / AI</div>
+        </div>
+      </section>
 
-    <section class="section section-space" id="skills"><div class="section-heading row-heading"><div><p class="section-label" data-i18n="skillsLabel">WHAT I WORK WITH</p><h2 data-i18n="skillsHeading">Skills & tools</h2></div><p class="section-note" data-i18n="skillsNote">A growing toolkit, built one project at a time.</p></div><div class="skills-grid" id="skillsGrid"></div></section>
+      <section class="section" id="about">
+        <div class="section-heading"><p class="eyebrow" data-i18n="aboutEyebrow">آشنایی بیشتر</p><h2 data-i18n="aboutTitle">درباره من</h2></div>
+        <div class="about-card"><p data-field="about"></p><div class="about-tags"><span>Problem Solving</span><span>Teamwork</span><span>Continuous Learning</span></div></div>
+      </section>
 
-    <section class="section section-space" id="experience"><div class="section-heading"><p class="section-label" data-i18n="journeyLabel">THE JOURNEY SO FAR</p><h2 data-i18n="journeyHeading">Education & learning</h2></div><div class="timeline" id="timeline"></div></section>
+      <section class="section" id="skills">
+        <div class="section-heading"><p class="eyebrow" data-i18n="skillsEyebrow">توانایی‌ها</p><h2 data-i18n="skillsTitle">مهارت‌ها</h2></div>
+        <div class="skills-grid" id="skillsList"></div>
+      </section>
 
-    <section class="section section-space interests-section"><div class="section-heading"><p class="section-label" data-i18n="beyondLabel">BEYOND THE CODE</p><h2 data-i18n="beyondHeading">What motivates me</h2></div><div class="interest-list" id="interests"></div></section>
+      <section class="section" id="education">
+        <div class="section-heading"><p class="eyebrow" data-i18n="educationEyebrow">مسیر یادگیری</p><h2 data-i18n="educationTitle">تحصیلات و دوره‌ها</h2></div>
+        <div class="timeline" id="educationList"></div>
+      </section>
 
-    <section class="contact-panel section-space" id="contact"><div><p class="section-label" data-i18n="contactLabel">LET'S CONNECT</p><h2 data-i18n="contactHeading">Have an opportunity<br>or an idea?</h2><p data-i18n="contactText">I'm always happy to connect, learn, and talk about interesting projects.</p></div><div class="contact-links"><a id="emailLink" href="mailto:nourmohammadiamirreza2006@gmail.com"><span>Email</span><b id="emailText">nourmohammadiamirreza2006@gmail.com</b><i>↗</i></a><a id="phoneLink" href="tel:09908273277"><span data-i18n="phone">Phone</span><b id="phoneText">0990 827 3277</b><i>↗</i></a><a id="contactGithub" href="https://github.com/amirreza-nr" target="_blank" rel="noreferrer"><span>GitHub</span><b>github.com/amirreza-nr</b><i>↗</i></a></div></section>
-    <footer class="footer"><span>© <span id="year"></span> Amirreza Nourmohammadi</span><span data-i18n="footer">Designed with curiosity and care.</span></footer>
-  </main>
+      <section class="section" id="projects">
+        <div class="section-heading"><p class="eyebrow" data-i18n="projectsEyebrow">چیزهایی که ساخته‌ام</p><h2 data-i18n="projectsTitle">پروژه‌ها</h2></div>
+        <div class="projects-grid" id="projectsList"></div>
+      </section>
 
-  <div class="modal-backdrop" id="loginModal" hidden><section class="modal login-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><button class="modal-close" data-close="loginModal" aria-label="Close">×</button><p class="section-label">PRIVATE AREA</p><h2 id="loginTitle">Admin login</h2><p class="muted" data-i18n="loginHelp">Sign in with the administrator account to edit your portfolio.</p><form id="loginForm"><label>Email<input id="loginEmail" type="email" autocomplete="username" required></label><label data-i18n="password">Password<input id="loginPassword" type="password" autocomplete="current-password" required></label><button class="button primary full" type="submit" data-i18n="signIn">Sign in</button><p class="form-message" id="loginMessage" role="status"></p></form></section></div>
+      <section class="section two-column">
+        <div>
+          <div class="section-heading"><p class="eyebrow" data-i18n="languagesEyebrow">ارتباط جهانی</p><h2 data-i18n="languagesTitle">زبان‌ها</h2></div>
+          <div class="simple-card" id="languagesList"></div>
+        </div>
+        <div>
+          <div class="section-heading"><p class="eyebrow" data-i18n="interestsEyebrow">موضوعات مورد علاقه</p><h2 data-i18n="interestsTitle">علایق</h2></div>
+          <div class="simple-card interest-list" id="interestsList"></div>
+        </div>
+      </section>
 
-  <div class="modal-backdrop" id="editorModal" hidden><section class="modal editor-modal" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div class="editor-header"><div><p class="section-label">CONTENT MANAGEMENT</p><h2 id="editorTitle" data-i18n="editorTitle">Edit your portfolio</h2></div><button class="modal-close inline-close" data-close="editorModal" aria-label="Close">×</button></div><p class="muted" data-i18n="editorHelp">Update the fields below and save. Use one item per line for lists.</p><form id="editorForm"><div class="editor-grid">
-    <label>Name (English)<input name="nameEn"></label><label>نام (فارسی)<input name="nameFa" dir="rtl"></label>
-    <label>Title (English)<input name="titleEn"></label><label>عنوان (فارسی)<input name="titleFa" dir="rtl"></label>
-    <label class="wide">Summary (English)<textarea name="summaryEn" rows="3"></textarea></label><label class="wide" dir="rtl">معرفی (فارسی)<textarea name="summaryFa" rows="3"></textarea></label>
-    <label>Email<input name="email" type="email"></label><label>Phone<input name="phone"></label><label>City (English)<input name="cityEn"></label><label>شهر (فارسی)<input name="cityFa" dir="rtl"></label><label>GitHub URL<input name="github" type="url"></label>
-    <label class="wide">Skills — one per line: English | فارسی | Level (English) | سطح (فارسی)<textarea name="skills" rows="6" placeholder="Python | پایتون | Intermediate | متوسط"></textarea></label>
-    <label class="wide">Education & courses — one per line: English title | عنوان فارسی | English detail | جزئیات فارسی<textarea name="education" rows="7"></textarea></label>
-    <label class="wide">Languages — one per line: English | فارسی | Level (English) | سطح (فارسی)<textarea name="languages" rows="4"></textarea></label>
-    <label class="wide">Interests & strengths — one per line: English | فارسی<textarea name="interests" rows="4"></textarea></label>
-  </div><div class="editor-actions"><button class="button secondary" id="logoutButton" type="button" data-i18n="signOut">Sign out</button><button class="button primary" type="submit" data-i18n="saveChanges">Save changes</button></div><p class="form-message" id="saveMessage" role="status"></p></form></section></div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="config.js"></script><script src="app.js"></script>
-</body></html>
+      <section class="section contact-section" id="contact">
+        <div class="section-heading"><p class="eyebrow" data-i18n="contactEyebrow">در تماس باشیم</p><h2 data-i18n="contactTitle">ارتباط با من</h2></div>
+        <p class="contact-intro" data-i18n="contactIntro">برای همکاری، گفت‌وگو یا فرصت‌های یادگیری می‌توانی از راه‌های زیر با من در ارتباط باشی.</p>
+        <div class="contact-grid" id="contactList"></div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>© <span id="year"></span> <span data-field="name">امیررضا نورمحمدی</span></span><span data-i18n="footerText">ساخته‌شده با علاقه به یادگیری و فناوری</span></footer>
+  </div>
+</body>
+</html>
