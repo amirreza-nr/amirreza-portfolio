@@ -50,7 +50,15 @@ window.PORTFOLIO_DATA = {
       description: { fa: "تمرین و یادگیری مفاهیم پایتون از طریق پروژه", en: "Learning and practicing Python concepts through projects" }
     }
   ],
-  projects: [],
+  projects: [
+    {
+        title: "Titanic Survival Prediction",
+        description: "A beginner Machine Learning project developed with Python to predict the survival of Titanic passengers using data analysis and classification techniques.",
+        technologies: ["Python", "Pandas", "Scikit-learn", "Logistic Regression"],
+        result: "Approximately 80% accuracy",
+        github: "https://github.com/amirreza-nr/Titanic_survival_prediction"
+    }
+],
   languages: [
     { name: { fa: "انگلیسی", en: "English" }, level: { fa: "پیشرفته", en: "Advanced" } },
     { name: { fa: "ترکی", en: "Turkish" }, level: { fa: "در حد زبان مادری", en: "Native-level" } }
