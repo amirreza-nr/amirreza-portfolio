@@ -14,7 +14,7 @@ window.PORTFOLIO_DATA = {
     en: "I am a Computer Engineering student at Shahid Rajaee Teacher Training University. I am interested in software development, deep learning, and machine learning. I am currently focusing on improving my programming skills, especially Python, and gaining experience through practical projects. Teamwork, problem solving, and continuous learning are important to me."
   },
   github: "https://github.com/amirreza-nr",
-  email: "nourmohammadiamirreza2006@gmail.com",
+  email: "amirrezaprogrammingml@gmail.com",
   phone: "09908273277",
   skills: [
     { name: "Python", level: { fa: "متوسط", en: "Intermediate" }, category: { fa: "برنامه‌نویسی", en: "Programming" }, percent: 65 },
@@ -24,6 +24,7 @@ window.PORTFOLIO_DATA = {
     { name: "Microsoft Excel", level: { fa: "متوسط", en: "Intermediate" }, category: { fa: "ابزارهای اداری", en: "Office tools" }, percent: 65 },
     { name: "Microsoft PowerPoint", level: { fa: "متوسط", en: "Intermediate" }, category: { fa: "ابزارهای اداری", en: "Office tools" }, percent: 65 },
     { name: "VS Code", level: { fa: "آشنایی مقدماتی", en: "Basic familiarity" }, category: { fa: "محیط توسعه", en: "Development tools" }, percent: 35 },
+    { name: "Jupyter notebook", level: { fa: "آشنایی مقدماتی", en: "Basic familiarity" }, category: { fa: "محیط توسعه", en: "Development tools" }, percent: 35 },
     { name: "Qt IDE", level: { fa: "آشنایی مقدماتی", en: "Basic familiarity" }, category: { fa: "محیط توسعه", en: "Development tools" }, percent: 35 }
   ],
   education: [
