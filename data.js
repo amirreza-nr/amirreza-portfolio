@@ -15,7 +15,8 @@ window.PORTFOLIO_DATA = {
   },
   github: "https://github.com/amirreza-nr",
   email: "amirrezaprogrammingml@gmail.com",
-  phone: "09908273277",
+  telegram: "https://t.me/amirreza_nm6",
+  eitaa: "https://eitaa.com/amirreza_nm6",
   skills: [
     { name: "Python", level: { fa: "متوسط", en: "Intermediate" }, category: { fa: "برنامه‌نویسی", en: "Programming" }, percent: 65 },
     { name: "C++", level: { fa: "مقدماتی", en: "Beginner" }, category: { fa: "برنامه‌نویسی", en: "Programming" }, percent: 30 },
